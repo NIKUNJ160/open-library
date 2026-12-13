@@ -27,7 +27,7 @@ async function bootstrap() {
   });
 
   // Enable CORS — restricted to ALLOWED_ORIGINS env var in production.
-  // Set ALLOWED_ORIGINS=https://your-app.vercel.app in Railway env vars.
+  // Example: ALLOWED_ORIGINS=https://your-app.example.com
   const allowedOrigins = process.env.ALLOWED_ORIGINS;
   app.enableCors({
     origin: allowedOrigins

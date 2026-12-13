@@ -1,8 +1,7 @@
 "use client";
 
-// Default to relative path so the Next.js rewrite proxy handles routing.
-// On Vercel: browser calls /api/v1/* → Next.js rewrites → Railway NestJS API.
-// Locally: browser calls /api/v1/* → Nginx proxy → NestJS API.
+// Default to relative path so the Next.js rewrite or Nginx proxy handles routing.
+// Locally: browser calls /api/v1/* → Next.js rewrites or Nginx proxy → NestJS API.
 // NEXT_PUBLIC_API_URL can override (e.g. for direct testing).
 const DEFAULT_API_URL = process.env.NEXT_PUBLIC_API_URL || "/api/v1";
 
@@ -24,7 +23,7 @@ export function getConfig(): Config {
 
   // Clear stale absolute URLs that no longer match the current origin.
   // This prevents the ERR_CONNECTION_REFUSED bug when switching between
-  // local (port 3000) and Vercel deployments.
+  // local (port 3000) and hosted deployments.
   if (
     storedUrl &&
     storedUrl.startsWith("http") &&
